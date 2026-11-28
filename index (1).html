@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Лист</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Playfair+Display:wght@700&display=swap">
+<style>
+:root{--bg:#fff;--card:#f4f6f4;--fg:#111;--mut:#6b736d;--line:#dde3de;--ac:#6dbb8d;--acf:#0e2417;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121413;--card:#1b1e1c;--fg:#f2f2f0;--mut:#9aa39d;--line:#2c312e}}
+:root[data-theme=dark]{--bg:#121413;--card:#1b1e1c;--fg:#f2f2f0;--mut:#9aa39d;--line:#2c312e}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:22px;cursor:pointer}
+.leaf{width:28px;height:28px;background:var(--ac);border-radius:0 100% 0 100%}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.btn.p{background:var(--ac);color:var(--acf);border-color:var(--ac)}.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:36px 0 12px;letter-spacing:-.02em}
+.mut{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+textarea,input[type=text],select{width:100%;background:transparent;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:44px}
+textarea{min-height:90px;resize:vertical;border:0;font-size:18px;padding:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.row>*{flex:1 1 140px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.th{border:2px solid var(--line);border-radius:12px;padding:0;cursor:pointer;background:none;text-align:left;overflow:hidden}
+.th.on{border-color:var(--ac)}.th i{display:block;aspect-ratio:16/9;padding:8px;font-style:normal;font-weight:700;font-size:11px}
+.th i b{display:block;height:3px;width:24px;margin-top:4px;border-radius:2px}.th span{display:block;font-size:12px;padding:4px 8px;color:var(--mut)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.plan.pro{border:2px solid var(--ac)}.plan ul{padding-left:18px;color:var(--mut)}.price{font-size:40px;font-weight:800}
+.err{color:#d6453d;margin-top:8px}.ok{color:var(--ac)}
+.ed{display:grid;grid-template-columns:150px 1fr;gap:12px;margin-top:12px}
+@media(max-width:640px){.ed{grid-template-columns:1fr}.list{display:flex;overflow-x:auto}.list .mini{min-width:130px}}
+.mini{border:2px solid var(--line);border-radius:10px;padding:6px;font-size:11px;margin-bottom:8px;cursor:pointer;overflow:hidden;height:64px}.mini.on{border-color:var(--ac)}
+.slide{position:relative;min-height:min(52vw,420px);border-radius:24px;padding:7% 6%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.slide h2{margin:0 0 .6em;outline:0;font-weight:800;line-height:1.15;letter-spacing:-.01em}.slide .b{outline:0;white-space:pre-wrap;line-height:1.55}
+.doc{background:#fff;color:#111;border-radius:16px;padding:20px;margin-top:12px}.doc h3,.doc .t{outline:0}.doc .tx{outline:0;white-space:pre-wrap;margin-bottom:14px}
+#show{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#show .slide{width:min(96vw,170vh);aspect-ratio:16/9;min-height:0}
+#auth{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#auth .box{width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}#auth input{font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.hide{display:none!important}.work{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+body{background-image:radial-gradient(900px 500px at 85% -10%,rgba(109,187,141,.28),transparent),radial-gradient(700px 400px at -10% 12%,rgba(110,140,255,.2),transparent);background-attachment:fixed}h1{background:linear-gradient(90deg,var(--fg),#4fae7b 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.card{box-shadow:0 8px 30px rgba(0,0,0,.1)}.btn.p{background:linear-gradient(135deg,#6dbb8d,#3f9f72);color:#fff;border:0;box-shadow:0 6px 18px rgba(63,159,114,.35)}.th{transition:.15s}.th.on{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,159,114,.4)}.slide img{box-shadow:0 8px 24px rgba(0,0,0,.25)}.slide>*{position:relative;z-index:1}.slide>svg.dc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.th i{position:relative}.th i>svg{position:absolute;inset:0;width:100%;height:100%}@media(max-width:560px){.slide{flex-direction:column!important}.slide img{width:100%!important;max-height:200px}}
+footer{margin:40px 0;color:var(--mut);font-size:14px}
+</style></head><body><div class="w">
+<header><div class="logo" onclick="go('home')"><div class="leaf"></div>Лист</div>
+<div class="row" style="margin:0;flex:0 0 auto"><button class="btn s" onclick="go('works')">Мои работы</button><button class="btn" onclick="go('plans')">Тарифы</button><button class="btn s hide" id="outBtn">Выйти</button></div></header>
+
+<div id="auth" class="hide"><div class="box"><div class="logo"><div class="leaf"></div>Лист</div><p class="mut" style="margin:0">Войдите или зарегистрируйтесь, чтобы создавать и сохранять работы.</p><input id="aMail" type="email" placeholder="Почта" autocomplete="email"><input id="aPass" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password"><button class="btn" id="aIn">Войти</button><button class="btn s" id="aUp">Зарегистрироваться</button><p id="aMsg" class="mut" style="margin:0;min-height:1.4em"></p></div></div>
+<section id="home">
+<h1>Документы и презентации. Без лишнего.</h1><p class="mut">Опишите тему — Лист соберёт черновик. Вам останется только поправить.</p>
+<div class="card"><textarea id="topic" placeholder="О чём нужен документ или презентация?"></textarea>
+<div class="row"><div class="seg" id="typeSeg"><button data-t="doc">Документ</button><button data-t="pres" class="on">Презентация</button></div>
+<select id="n"></select><select id="font"></select><select id="amt"><option value="1">Текста: мало</option><option value="2" selected>Текста: средне</option><option value="3">Текста: много</option></select><select id="imode" style="flex:1 1 100%"><option value="ai">Картинки: ИИ нарисует на всех слайдах</option><option value="own">Картинки: добавлю свои фото</option><option value="none">Картинки: без картинок</option></select></div>
+<div class="row" id="docOpts" style="display:none"><select id="dkind"><option>Реферат</option><option>Доклад</option><option>Статья</option><option>Конспект</option><option>Эссе</option><option>Деловой документ</option><option>Произвольный документ</option></select><select id="tone"><option>нейтральный тон</option><option>деловой тон</option><option>живой тон</option><option>академический тон</option></select></div>
+<div class="gal" id="gal"></div>
+<div class="row"><button class="btn p" id="go" style="flex:1 1 100%">Создать</button></div>
+<div id="msg" class="err"></div><div class="mut" id="quota" style="margin-top:6px;font-size:14px"></div></div>
+<h2 style="margin-top:36px">Почему Лист</h2>
+<div class="plans"><div class="card"><b>Быстро</b><p class="mut">Тема — и готовый черновик за секунды.</p></div><div class="card"><b>Редактируемо</b><p class="mut">Правьте текст, слайды и порядок.</p></div><div class="card"><b>Экспорт</b><p class="mut">Презентации скачиваются в .pptx.</p></div></div>
+<h2 id="pl" style="margin-top:36px">Тарифы</h2><div id="plansBox"></div>
+</section>
+
+<section id="plans" class="hide"><h1 style="font-size:36px">Тарифы</h1><div id="plansBox2"></div></section>
+
+<section id="works" class="hide"><h1 style="font-size:36px">Мои работы</h1><p class="mut">Сохраняются в этом браузере. Облачное хранение — после подключения Supabase.</p><div id="wl"></div></section>
+
+<section id="editor" class="hide">
+<div class="row"><input type="text" id="wtitle" style="flex:2 1 200px"><button class="btn s" id="bShow">▶ Показ</button><button class="btn s" id="bExp">Скачать</button><button class="btn s" id="bPdf">⬇ PDF</button><button class="btn s" id="bRe">Создать заново</button></div>
+<div class="mut" id="saved" style="font-size:13px;margin-top:6px"></div>
+<div id="presEd" class="ed"><div class="list" id="list"></div><div><div id="cur"></div>
+<div class="row"><button class="btn s" id="addS">+ Слайд</button><button class="btn s p" id="imgs">🖼 Картинки на все слайды</button><input type="file" id="files" accept="image/*" multiple class="hide"><span class="hide"><button id="pho">f</button><button id="aiI">i</button><button id="aiAll">a</button></span><button class="btn s" id="aiT">✨ Переписать</button><button class="btn s" id="noI">Убрать картинку</button><input type="file" id="file" accept="image/*" class="hide"><button class="btn s" id="delS">Удалить</button><button class="btn s" id="up">↑</button><button class="btn s" id="dn">↓</button>
+<label class="mut" style="flex:0 0 auto">Фон <input type="color" id="bgc" style="vertical-align:middle;height:36px"></label>
+<label class="mut" style="flex:0 0 auto">Размер <input type="range" id="fs" min="14" max="40" value="22"></label></div></div></div>
+<div id="docEd" class="hide"><div class="doc" id="docBody"></div><div class="row"><button class="btn s" id="addSec">+ Раздел</button></div></div>
+</section>
+
+<footer>Лист · <a href="#" onclick="alert('Страница политики конфиденциальности будет добавлена вместе с серверной частью.');return false" style="color:inherit">Политика конфиденциальности</a> · <a href="#" onclick="alert('Пользовательское соглашение будет добавлено вместе с серверной частью.');return false" style="color:inherit">Соглашение</a> · <button class="btn s" onclick="toggleTheme()">Тема</button><br>Версия без аккаунтов и оплаты: вход, база и платежи подключаются через Supabase и ваш платёжный сайт.</footer>
+</div>
+<div id="show"><div class="slide" id="showSlide"></div><div class="row" style="flex:0 0 auto"><button class="btn" id="sp">←</button><span id="sn" style="color:#fff"></span><button class="btn" id="sn2">→</button><button class="btn" id="sx">✕</button></div></div>
+
+<script>
+// ===== КОНФИГ (значения будут приходить с сервера после подключения Supabase) =====
+const CONFIG={DEV_UNLIMITED:true,FREE_LIMIT:2,PRO_PRICE:149,PAYMENT_URL:"https://example.com/pay-placeholder",SUPABASE_URL:"https://qgbchuvgzwmjlsjsqrdy.supabase.co",SUPABASE_KEY:"sb_publishable_1Lj-oGxBPkE1vKKTPZ0_wQ_WWg5HnnX",GEN_FN:"dynamic-function"};
+// Серверный режим: включается на обычном хостинге (вне Claude). Внутри Claude работает прежний локальный режим.
+const BACKEND=!!CONFIG.SUPABASE_URL&&typeof claude==="undefined"&&!!window.supabase;
+let SB=null,SRV={uid:null,email:null,pro:false,used:0};
+if(BACKEND){SB=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});document.getElementById("auth").classList.remove("hide");document.getElementById("aMsg").textContent="Проверяем вход…"}
+const STYLES={minimal:{n:"Минимализм",bg:"#ffffff",fg:"#111111",ac:"#3a9d6b"},business:{n:"Деловой",bg:"#12263f",fg:"#ffffff",ac:"#f2b84b"},academic:{n:"Академический",bg:"#f6f1e7",fg:"#2b2b2b",ac:"#7a1f2b"},dark:{n:"Тёмный",bg:"#161616",fg:"#f2f2f2",ac:"#6dbb8d"},nature:{n:"Природный",bg:"#e8f1e4",fg:"#1f3a2a",ac:"#4c8a5b"},tech:{n:"Технологичный",bg:"#0b1220",fg:"#d8f3ff",ac:"#22d3ee"}};
+const GR={minimal:['#ffffff','#e6f4ec'],business:['#12263f','#1f4e79'],academic:['#f6f1e7','#e6d9bd'],dark:['#151515','#2b3138'],nature:['#e8f1e4','#c4e3cc'],tech:['#0b1220','#13335c','#0e7490']};for(const k in GR)STYLES[k].g=GR[k];STYLES.aurora={n:'Аврора',bg:'#4b3fc4',g:['#1d2b8f','#6a3fc9','#ff7ab6'],fg:'#ffffff',ac:'#ffe27a'};STYLES.sunset={n:'Закат',bg:'#ff6a88',g:['#ff9a8b','#ff6a88','#ff99ac'],fg:'#ffffff',ac:'#fff3b0'};
+const DECO={
+minimal:(a,f)=>`<rect width='2.2' height='90' fill='${a}'/><circle cx='148' cy='12' r='2.4' fill='${a}'/><circle cx='154' cy='12' r='1.2' fill='${a}' opacity='.5'/><path d='M12 80h30' stroke='${a}' stroke-width='.8'/>`,
+business:(a,f)=>`<polygon points='105,0 160,0 160,44' fill='${a}' opacity='.16'/><polygon points='130,0 160,0 160,20' fill='${a}' opacity='.35'/><rect y='85' width='160' height='5' fill='${a}'/><path d='M0 78h60' stroke='${f}' stroke-opacity='.3' stroke-width='.4'/>`,
+academic:(a,f)=>`<rect x='4' y='4' width='152' height='82' fill='none' stroke='${a}' stroke-width='.7'/><rect x='6.2' y='6.2' width='147.6' height='77.6' fill='none' stroke='${a}' stroke-width='.25'/><path d='M62 82h36' stroke='${a}' stroke-width='.5'/><circle cx='80' cy='82' r='1.4' fill='${a}'/>`,
+dark:(a,f)=>`<circle cx='142' cy='14' r='34' fill='${a}' opacity='.12'/><circle cx='142' cy='14' r='22' fill='none' stroke='${a}' stroke-opacity='.35' stroke-width='.4'/><circle cx='142' cy='14' r='12' fill='none' stroke='${a}' stroke-opacity='.5' stroke-width='.4'/><g fill='${f}' opacity='.25'><circle cx='12' cy='76' r='.7'/><circle cx='20' cy='76' r='.7'/><circle cx='28' cy='76' r='.7'/><circle cx='12' cy='82' r='.7'/><circle cx='20' cy='82' r='.7'/><circle cx='28' cy='82' r='.7'/></g>`,
+nature:(a,f)=>`<path d='M0 74Q30 62 60 72T120 70T160 64V90H0Z' fill='${a}' opacity='.22'/><path d='M0 82Q40 72 80 80T160 76V90H0Z' fill='${a}' opacity='.35'/><path d='M142 6c-14 4-20 16-10 28 12-4 18-16 10-28z' fill='${a}' opacity='.3'/><path d='M142 6c-6 10-9 18-10 28' stroke='${a}' stroke-width='.5' fill='none'/>`,
+tech:(a,f)=>`<path d='M0 15H160M0 30H160M0 45H160M0 60H160M0 75H160M20 0V90M40 0V90M60 0V90M80 0V90M100 0V90M120 0V90M140 0V90' stroke='${a}' stroke-opacity='.18' stroke-width='.25' fill='none'/><path d='M100 0v14l8 8h30l8 8' stroke='${a}' stroke-width='.7' fill='none'/><circle cx='146' cy='30' r='2' fill='${a}'/><path d='M0 80h40l6-6h20' stroke='${a}' stroke-width='.7' fill='none'/><circle cx='66' cy='74' r='1.6' fill='${a}'/>`,
+aurora:(a,f)=>`<circle cx='140' cy='10' r='38' fill='${f}' opacity='.08'/><circle cx='10' cy='86' r='30' fill='${a}' opacity='.16'/><path d='M0 60C30 40 60 80 100 55S150 30 160 40' stroke='${f}' stroke-opacity='.35' stroke-width='.8' fill='none'/><path d='M0 68C30 48 60 88 100 63S150 38 160 48' stroke='${a}' stroke-opacity='.5' stroke-width='.6' fill='none'/>`,
+sunset:(a,f)=>`<circle cx='132' cy='78' r='26' fill='${a}' opacity='.35'/><circle cx='132' cy='78' r='17' fill='${a}' opacity='.5'/><path d='M0 72h160M0 78h160M0 84h160' stroke='${f}' stroke-opacity='.28' stroke-width='.6'/>`};
+const decoStr=(t,key=W&&W.style,wh='')=>`<svg class='dc' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'${wh}>${(DECO[key]||(()=>''))(t.ac,t.fg)}</svg>`;
+const FONTS={"Современный":"Manrope,system-ui,sans-serif","Журнальный":"'Playfair Display',Georgia,serif","Без засечек":"system-ui,Arial,sans-serif","С засечками":"Georgia,'Times New Roman',serif","Моноширинный":"ui-monospace,Menlo,Consolas,monospace"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={t:"pres",style:"minimal"},W=null,idx=0,sample=null,dl=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ns=k=>BACKEND&&SRV.uid?k+":"+SRV.uid:k;
+const ld=k=>{try{return JSON.parse(localStorage.getItem(ns(k)))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(ns(k),JSON.stringify(v));return true}catch(e){return false}};
+function go(p){["home","plans","works","editor"].forEach(x=>$("#"+x).classList.toggle("hide",x!==p));if(p==="works")renderWorks();if(p==="plans")$("#plansBox2").replaceChildren(...[plansEl()]);window.scrollTo(0,0)}
+function toggleTheme(){const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue("--bg").trim()!=="#fff";r.dataset.theme=d?"light":"dark"}
+// gallery/fonts/counts
+$("#gal").innerHTML=Object.entries(STYLES).map(([k,s])=>`<button class="th ${k===S.style?"on":""}" data-k="${k}"><i style="background:linear-gradient(135deg,${s.g.join(',')});color:${s.fg}">${decoStr(s,k)}Заголовок<b style="background:${s.ac}"></b><span style="color:${s.fg};opacity:.7;padding:4px 0">• текст</span></i><span>${s.n}</span></button>`).join("");
+$("#gal").onclick=e=>{const b=e.target.closest(".th");if(!b)return;S.style=b.dataset.k;$$(".th").forEach(x=>x.classList.toggle("on",x===b))};
+$("#font").innerHTML=Object.keys(FONTS).map(f=>`<option>${f}</option>`).join("");
+$("#n").innerHTML=[5,7,10,15,20].map(n=>`<option value="${n}">${n} слайдов</option>`).join("");$("#n").value=7;
+$("#typeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.t=b.dataset.t;$$("#typeSeg button").forEach(x=>x.classList.toggle("on",x===b));const p=S.t==="pres";$("#gal").style.display=p?"grid":"none";$("#docOpts").style.display=p?"none":"flex";
+$("#n").innerHTML=(p?[5,7,10,15,20].map(n=>`<option value="${n}">${n} слайдов</option>`):[2,3,5,8].map(n=>`<option value="${n}">${n} раздела</option>`)).join("");$("#n").value=p?7:3};
+// quota (локально: обходится очисткой браузера — настоящий учёт только на сервере)
+const used=()=>BACKEND?SRV.used:(ld("list_used")||0),isPro=()=>BACKEND?SRV.pro:CONFIG.DEV_UNLIMITED;
+function quota(){if(BACKEND){$("#quota").textContent=SRV.pro?"PRO: генерации без ограничений":`Бесплатных генераций осталось: ${Math.max(0,CONFIG.FREE_LIMIT-SRV.used)} из ${CONFIG.FREE_LIMIT}`;return}if(CONFIG.DEV_UNLIMITED){$("#quota").textContent="Тестовый режим: генерации без ограничений";return}$("#quota").textContent=`Бесплатных генераций осталось: ${Math.max(0,CONFIG.FREE_LIMIT-used())} из ${CONFIG.FREE_LIMIT} (локальный учёт в этом браузере)`}
+function plansEl(){const d=document.createElement("div");d.className="plans";d.innerHTML=`<div class="card plan"><b>Бесплатно</b><div class="price">0 ₽</div><ul><li>${CONFIG.FREE_LIMIT} генерации</li><li>Основные дизайны и шрифты</li><li>Редактирование и скачивание</li></ul><button class="btn" style="width:100%" onclick="go('home')">Начать</button></div><div class="card plan pro"><b>PRO</b><div class="price">${CONFIG.PRO_PRICE} ₽ <small class="mut" style="font-size:15px">в месяц</small></div><ul><li>Без лимита генераций</li><li>Все дизайны и шрифты</li><li>Экспорт PDF и PowerPoint</li></ul><button class="btn p" style="width:100%" id="buy">Купить PRO за ${CONFIG.PRO_PRICE} ₽</button></div>`;
+d.querySelector("#buy").onclick=()=>{if(CONFIG.PAYMENT_URL.includes("placeholder")){alert("Адрес платёжного сайта ещё не указан (PAYMENT_URL). PRO включится только после серверного подтверждения оплаты.");return}window.open(CONFIG.PAYMENT_URL+(BACKEND&&SRV.uid?(CONFIG.PAYMENT_URL.includes("?")?"&":"?")+"uid="+SRV.uid:""),"_blank","noopener")};return d}
+$("#plansBox").replaceChildren(plansEl());
+// ===== генерация =====
+$("#go").onclick=async()=>{
+ const topic=$("#topic").value.trim(),m=$("#msg");m.textContent="";
+ if(topic.length<3){m.textContent="Опишите тему хотя бы в нескольких словах.";return}
+ if(!isPro()&&used()>=CONFIG.FREE_LIMIT){m.textContent="Бесплатные генерации закончились. Оформите PRO в разделе «Тарифы».";return}
+ try{if(!sample&&typeof claude!=="undefined")sample=await claude.use("sample")}catch(e){sample=null}
+ if(!sample&&!BACKEND){m.textContent="Генерация недоступна: страница открыта вне Claude или доступ не выдан. Откройте ссылку в приложении Claude или на claude.ai и разрешите доступ в запросе.";return}
+ const n=+$("#n").value,b=$("#go");b.disabled=true;b.textContent="Генерирую…";
+ const pres=S.t==="pres";
+ const prompt=pres?`Создай презентацию на русском языке по теме: «${topic}». Ровно ${n} слайдов. Пиши живо и увлекательно, как хороший лектор: цепкие заголовки-тезисы (не «Введение» и не «Заключение»), конкретные факты, цифры, даты, имена и яркие примеры, каждый пункт — законченная мысль на 10–18 слов, без канцелярита и воды. Верни только JSON: {"title":string,"slides":[{"title":string,"bullets":[string,string,string]}]}. Первый слайд — титульный (bullets: один подзаголовок). ${["","По 2 коротких пункта на слайд.","По 3–4 пункта на слайд.","По 5–6 развёрнутых пунктов на слайд, с подробностями."][+$("#amt").value]}`
+ :`Создай документ на русском языке. Тип: ${$("#dkind").value}, ${$("#tone").value}. Тема: «${topic}». Ровно ${n} раздела(ов) с заголовками. Пиши живо и увлекательно, с фактами, цифрами и примерами, без воды и канцелярита, ${["","каждый по 1 короткому абзацу","каждый по 2–3 абзаца","каждый по 4–5 подробных абзацев"][+$("#amt").value]}. Верни только JSON: {"title":string,"sections":[{"heading":string,"text":string}]}.`;
+ try{const r=await (BACKEND?genApi:sample).json(prompt,{modelTier:"default"});
+  const now=Date.now();
+  if(pres){if(!r||!Array.isArray(r.slides)||!r.slides.length)throw 0;W={id:newId(),type:"pres",title:String(r.title||topic),style:S.style,font:$("#font").value,slides:r.slides.map(s=>({title:String(s.title||""),bullets:(s.bullets||[]).map(String).join("\n"),bg:"",fs:[0,26,22,17][+$("#amt").value]})),c:now,m:now}}
+  else{if(!r||!Array.isArray(r.sections)||!r.sections.length)throw 0;W={id:newId(),type:"doc",title:String(r.title||topic),font:$("#font").value,sections:r.sections.map(s=>({heading:String(s.heading||""),text:String(s.text||"")})),c:now,m:now}}
+  if(BACKEND){await refreshSrv()}else sv("list_used",used()+1);save();quota();open_();if(pres){const md=$("#imode").value;if(md==="ai")setTimeout(()=>$("#aiAll").onclick({currentTarget:$("#imgs")}),50);if(md==="own")$("#saved").textContent="Нажмите «🖼 Картинки на все слайды» и выберите свои фото"}
+ }catch(e){if(BACKEND&&e&&e.code==="limit"){m.textContent="Бесплатные генерации закончились. Оформите PRO в разделе «Тарифы».";await refreshSrv();quota();return}if(BACKEND&&e&&e.code==="gen_failed"){m.textContent="Сервис генерации для посетителей пока не подключён. Попытка не списана.";return}m.textContent=(e&&e.code==="not_granted")?"Доступ к генерации не выдан.":(e&&e.code==="rate_limited")?"Слишком много запросов. Подождите минуту.":"Не удалось сгенерировать. Попытка не списана, текст темы сохранён — попробуйте ещё раз."+(e&&e.message?" ["+e.message+"]":"")}
+ finally{b.disabled=false;b.textContent="Создать"}};
+
+// ===== сервер (Supabase) =====
+const newId=()=>crypto.randomUUID?crypto.randomUUID():"w"+Date.now();
+async function refreshSrv(){if(!BACKEND)return false;
+ const {data:{session}}=await SB.auth.getSession();
+ if(!session){SRV={uid:null,email:null,pro:false,used:0};return false}
+ SRV.uid=session.user.id;SRV.email=session.user.email;
+ const [s,g]=await Promise.all([SB.from("subscriptions").select("pro_until").eq("user_id",SRV.uid).maybeSingle(),SB.from("generations").select("id",{count:"exact",head:true}).eq("user_id",SRV.uid)]);
+ SRV.pro=!!(s.data&&s.data.pro_until&&new Date(s.data.pro_until)>new Date());SRV.used=g.count||0;return true}
+async function pullWorks(){const {data,error}=await SB.from("presentations").select("id,content").order("updated_at",{ascending:false});if(error||!data)return;
+ const map=new Map(all().map(w=>[w.id,w]));
+ data.forEach(r=>{const c=r.content;if(!c)return;const l=map.get(r.id);if(!l||(c.m||0)>(l.m||0))map.set(r.id,c)});
+ sv("list_works",[...map.values()].sort((a,b)=>(b.m||0)-(a.m||0)))}
+let pushT=null;
+function pushWork(w){if(!BACKEND||!SRV.uid)return;clearTimeout(pushT);pushT=setTimeout(async()=>{
+ const {error}=await SB.from("presentations").upsert({id:w.id,user_id:SRV.uid,kind:w.type,title:String(w.title||"").slice(0,200),content:w,updated_at:new Date().toISOString()});
+ $("#saved").textContent=error?"Не удалось сохранить в облаке":"Сохранено в облаке "+new Date().toLocaleTimeString("ru")},800)}
+const genApi={async json(prompt){
+ const {data:{session}}=await SB.auth.getSession();
+ if(!session){const e=new Error("auth");e.code="auth";throw e}
+ const r=await fetch(CONFIG.SUPABASE_URL+"/functions/v1/"+CONFIG.GEN_FN,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":CONFIG.SUPABASE_KEY},body:JSON.stringify({prompt})});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===402){const e=new Error("limit");e.code="limit";throw e}
+ if(!r.ok||!j.text){const e=new Error("gen");e.code="gen_failed";throw e}
+ return JSON.parse(j.text.replace(/^\s*```(?:json)?/i,"").replace(/```\s*$/,"").trim())}};
+function authErr(e){const t=(e&&e.message||"").toLowerCase();
+ if(t.includes("invalid login"))return"Неверная почта или пароль.";
+ if(t.includes("already registered"))return"Эта почта уже зарегистрирована. Нажмите «Войти».";
+ if(t.includes("password"))return"Пароль должен быть не короче 6 символов.";
+ if(t.includes("confirm"))return"Подтвердите почту по ссылке из письма.";
+ if(t.includes("rate"))return"Слишком много попыток. Подождите немного.";
+ return"Ошибка: "+(e&&e.message||"неизвестная")}
+let applying=false;
+async function applySession(){if(applying)return;applying=true;try{const ok=await refreshSrv();$("#auth").classList.toggle("hide",!!ok);$("#outBtn").classList.toggle("hide",!ok);if(ok){$("#aMsg").textContent="";await pullWorks();quota()}else $("#aMsg").textContent=""}catch(e){$("#auth").classList.remove("hide");$("#aMsg").textContent="Ошибка связи с сервером: "+(e&&e.message||e)}finally{applying=false}}
+function boot(){
+ $("#aIn").onclick=async()=>{const m=$("#aMsg");m.textContent="";const {error}=await SB.auth.signInWithPassword({email:$("#aMail").value.trim(),password:$("#aPass").value});if(error)m.textContent=authErr(error)};
+ $("#aUp").onclick=async()=>{const m=$("#aMsg");m.textContent="";const {data,error}=await SB.auth.signUp({email:$("#aMail").value.trim(),password:$("#aPass").value});if(error)m.textContent=authErr(error);else if(!data.session)m.textContent="Проверьте почту: мы отправили письмо для подтверждения."};
+ $("#aPass").onkeydown=e=>{if(e.key==="Enter")$("#aIn").click()};
+ $("#outBtn").onclick=async()=>{await SB.auth.signOut();location.reload()};
+ window.addEventListener("focus",()=>{if(SRV.uid)refreshSrv().then(quota)});
+ SB.auth.onAuthStateChange(()=>{setTimeout(applySession,0)});
+ applySession()}
+// ===== хранение =====
+function all(){return ld("list_works")||[]}
+function save(){W.m=Date.now();pushWork(W);const a=all().filter(x=>x.id!==W.id);a.unshift(W);$("#saved").textContent=sv("list_works",a)?"Сохранено "+new Date().toLocaleTimeString("ru"):"НЕ сохранено: в браузере кончилось место (уберите часть картинок)"}
+function renderWorks(){const a=all(),box=$("#wl");box.replaceChildren();if(!a.length){box.innerHTML='<p class="mut">Пока пусто.</p>';return}
+ a.forEach(w=>{const d=document.createElement("div");d.className="work";d.innerHTML=`<div><b>${esc(w.title)}</b><div class="mut" style="font-size:13px">${w.type==="pres"?"Презентация":"Документ"} · ${new Date(w.m).toLocaleDateString("ru")}</div></div><div class="row" style="margin:0;flex:0 0 auto"><button class="btn s o">Открыть</button><button class="btn s x">Удалить</button></div>`;
+ d.querySelector(".o").onclick=()=>{W=w;open_()};d.querySelector(".x").onclick=()=>{if(confirm("Удалить «"+w.title+"»? Это нельзя отменить.")){if(BACKEND)SB.from("presentations").delete().eq("id",w.id).then(()=>{});sv("list_works",all().filter(x=>x.id!==w.id));renderWorks()}};box.append(d)})}
+// ===== редактор =====
+function open_(){go("editor");$("#wtitle").value=W.title;idx=0;const p=W.type==="pres";$("#presEd").classList.toggle("hide",!p);$("#docEd").classList.toggle("hide",p);$("#bShow").classList.toggle("hide",!p);$("#bExp").textContent=p?"⬇ PowerPoint (.pptx)":"⬇ Скачать (.md)";$("#bPdf").classList.toggle("hide",!p);p?drawP():drawD()}
+$("#wtitle").oninput=e=>{W.title=e.target.value;save()};
+const sty=()=>STYLES[W.style];
+const imgSrc=s=>s.img||(s.svg?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.svg):"");
+function slideHTML(s,ed){const t=sty(),bg=s.bg||("linear-gradient(135deg,"+t.g.join(",")+")"),im=imgSrc(s);return `<div class="slide" style="background:${bg};color:${t.fg};font-family:${FONTS[W.font]};font-size:${s.fs}px;flex-direction:row;align-items:center;gap:4%">${decoStr(t)}<div style="flex:1;min-width:0"><h2 ${ed?'contenteditable="true"':""} style="color:${t.ac};font-size:1.6em">${esc(s.title)}</h2><div class="b" ${ed?'contenteditable="true"':""}>${esc(s.bullets)}</div></div>${im?`<img src="${im}" alt="" style="width:40%;max-height:100%;object-fit:cover;border-radius:12px">`:""}</div>`}
+function drawP(){const l=$("#list");l.replaceChildren();W.slides.forEach((s,i)=>{const d=document.createElement("div");d.className="mini"+(i===idx?" on":"");d.textContent=(i+1)+". "+s.title;d.onclick=()=>{idx=i;drawP()};l.append(d)});
+ const s=W.slides[idx];$("#cur").innerHTML=slideHTML(s,true);$("#bgc").value=s.bg||sty().bg;$("#fs").value=s.fs;
+ const sl=$("#cur .slide");sl.querySelector("h2").oninput=e=>{s.title=e.target.textContent;save();l.children[idx].textContent=(idx+1)+". "+s.title};sl.querySelector(".b").oninput=e=>{s.bullets=e.target.innerText;save()}}
+$("#addS").onclick=()=>{W.slides.splice(idx+1,0,{title:"Новый слайд",bullets:"Текст",bg:"",fs:22});idx++;save();drawP()};
+$("#delS").onclick=()=>{if(W.slides.length<2){alert("Нельзя удалить последний слайд.");return}if(confirm("Удалить слайд?")){W.slides.splice(idx,1);idx=Math.max(0,idx-1);save();drawP()}};
+const mv=d=>{const j=idx+d;if(j<0||j>=W.slides.length)return;[W.slides[idx],W.slides[j]]=[W.slides[j],W.slides[idx]];idx=j;save();drawP()};$("#up").onclick=()=>mv(-1);$("#dn").onclick=()=>mv(1);
+$("#bgc").oninput=e=>{W.slides[idx].bg=e.target.value;save();drawP()};$("#fs").oninput=e=>{W.slides[idx].fs=+e.target.value;save();$("#cur .slide").style.fontSize=e.target.value+"px"};
+function drawD(){const b=$("#docBody");b.style.fontFamily=FONTS[W.font];b.innerHTML="";W.sections.forEach((s,i)=>{const d=document.createElement("div");d.innerHTML=`<h3 contenteditable="true">${esc(s.heading)}</h3><div class="tx" contenteditable="true">${esc(s.text)}</div><button class="btn s">Удалить раздел</button>`;
+ d.children[0].oninput=e=>{s.heading=e.target.textContent;save()};d.children[1].oninput=e=>{s.text=e.target.innerText;save()};
+ d.children[2].onclick=()=>{if(W.sections.length<2)return alert("Нельзя удалить последний раздел.");if(confirm("Удалить раздел?")){W.sections.splice(i,1);save();drawD()}};b.append(d)})}
+$("#addSec").onclick=()=>{W.sections.push({heading:"Новый раздел",text:"Текст"});save();drawD()};
+$("#bRe").onclick=()=>{$("#topic").value=W.title;go("home")};
+// ===== показ =====
+let si=0;function showDraw(){$("#showSlide").outerHTML=slideHTML(W.slides[si],false).replace('class="slide"','class="slide" id="showSlide"');$("#showSlide").style.fontSize=Math.round(W.slides[si].fs*Math.min(2.2,innerWidth/520))+"px";$("#sn").textContent=(si+1)+" / "+W.slides.length}
+$("#bShow").onclick=()=>{si=idx;$("#show").style.display="flex";showDraw();document.documentElement.requestFullscreen?.().catch(()=>{})};
+const step=d=>{si=Math.min(W.slides.length-1,Math.max(0,si+d));showDraw()};
+$("#sp").onclick=()=>step(-1);$("#sn2").onclick=()=>step(1);$("#sx").onclick=()=>{$("#show").style.display="none";document.fullscreenElement&&document.exitFullscreen()};
+addEventListener("keydown",e=>{if($("#show").style.display!=="flex")return;if(e.key==="ArrowRight"||e.key===" ")step(1);if(e.key==="ArrowLeft")step(-1);if(e.key==="Escape")$("#sx").onclick()});
+// ===== экспорт =====
+async function out(name,data){if(typeof claude==="undefined"){const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}try{dl=dl||await claude.use("downloads");if(!dl)throw 0;await dl.save({filename:name,data})}catch(e){alert("Не удалось сохранить файл"+(e&&e.code==="declined"?": вы отклонили загрузку.":(e&&e.code?" ["+e.code+"]":". Откройте страницу на claude.ai в браузере.")))}}
+$("#bExp").onclick=async()=>{try{await expMain()}catch(x){alert("Экспорт не удался: "+(x&&(x.message||x.code)||"ошибка"))}};async function expMain(){const safe=(W.title||"list").replace(/[^\p{L}\p{N}]+/gu,"_").slice(0,40);
+ if(W.type==="pres"){if(!window.PptxGenJS)return alert("Библиотека PowerPoint не загрузилась.");const t=sty(),p=new PptxGenJS();p.layout="LAYOUT_16x9";const face=/^(С засечками|Журнальный)/.test(W.font)?"Georgia":W.font==="Моноширинный"?"Courier New":"Arial";
+  for(const s of W.slides){const sl=p.addSlide();const im=imgSrc(s),hasI=!!im;sl.background={data:await bgPng(s)};sl.addText(s.title,{x:.6,y:.4,w:8.8,h:1,fontFace:face,fontSize:32,bold:true,color:t.ac.slice(1)});sl.addText(s.bullets.split("\n").filter(Boolean).map(x=>({text:x,options:{bullet:true,breakLine:true}})),{x:.6,y:1.5,w:hasI?5.3:8.8,h:3.6,fontFace:face,fontSize:Math.round(s.fs*.9),color:t.fg.slice(1),valign:"top"});if(hasI){try{const m=await meas(im),k=Math.min(3.4/m.w,2.55/m.h),iw=m.w*k,ih=m.h*k;sl.addImage({data:m.d.replace(/^data:/,""),x:6.1+(3.4-iw)/2,y:1.5,w:iw,h:ih})}catch(e){}}}
+  out(safe+".pptx",await p.write({outputType:"blob"}))}
+ else{out(safe+".md","# "+W.title+"\n\n"+W.sections.map(s=>"## "+s.heading+"\n\n"+s.text).join("\n\n"))}};
+const meas=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const w=im.naturalWidth||800,h=im.naturalHeight||600,c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);res({d:c.toDataURL("image/png"),w,h})};im.onerror=rej;im.src=src});
+async function getS(){if(!sample&&typeof claude!=="undefined")sample=await claude.use("sample");if(!sample)throw new Error("нет доступа к ИИ");return sample}
+async function aiSvg(s){const sm=await getS(),t=sty();const r=await sm(`Нарисуй красивую современную векторную иллюстрацию с градиентами, мягкими формами и несколькими слоями к слайду «${s.title}» (тема: ${W.title}). Только SVG-код, viewBox="0 0 400 300", без текста и внешних ссылок, цвета: ${t.ac}, ${t.fg}, ${t.bg}. Верни только <svg>…</svg>.`,{cache:false});const m=String(r.text).match(/<svg[\s\S]*<\/svg>/i);if(!m||/<script|<foreignObject|\son\w+=|href=/i.test(m[0]))throw new Error("ИИ вернул неподходящую картинку");let v=m[0];if(!/xmlns=/.test(v))v=v.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');s.svg=v;s.img=""}
+const busy=(b,on)=>{b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?"…":b.dataset.t};
+$("#pho").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!f.type.startsWith("image/"))return alert("Выберите изображение.");const r=new FileReader();r.onerror=()=>alert("Не удалось прочитать файл.");r.onload=()=>{const im=new Image();im.onerror=()=>alert("Этот формат не поддерживается.");im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const s=W.slides[idx];s.img=c.toDataURL("image/jpeg",.82);s.svg="";save();drawP()};im.src=r.result};r.readAsDataURL(f)};
+$("#aiI").onclick=async e=>{const b=e.currentTarget;busy(b,true);try{await aiSvg(W.slides[idx]);save();drawP()}catch(x){alert("Не вышло: "+(x.message||"ошибка"))}busy(b,false)};
+$("#aiAll").onclick=async e=>{const b=e.currentTarget;busy(b,true);let bad=0,k=0;for(const s of W.slides){k++;b.textContent="… "+k+"/"+W.slides.length;if(s.img||s.svg)continue;try{await aiSvg(s);save();drawP()}catch(x){bad++;if(x.code==="rate_limited"||x.code==="not_granted")break}}save();drawP();busy(b,false);if(bad)alert("Не для всех слайдов получилось: "+bad)};
+$("#aiT").onclick=async e=>{const b=e.currentTarget,h=prompt("Что изменить? Например: короче, проще, добавь примеры");if(!h)return;busy(b,true);try{const sm=await getS(),s=W.slides[idx];const r=await sm.json(`Перепиши слайд на русском. Пожелание: ${h}. Слайд: ${JSON.stringify({title:s.title,bullets:s.bullets})}. Верни только JSON {"title":string,"bullets":[string]}.`,{cache:false});if(!r||!r.title||!Array.isArray(r.bullets))throw new Error("неверный ответ");s.title=String(r.title);s.bullets=r.bullets.map(String).join("\n");save();drawP()}catch(x){alert("Не вышло: "+(x.message||"ошибка"))}busy(b,false)};
+$("#noI").onclick=()=>{const s=W.slides[idx];s.img="";s.svg="";save();drawP()};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)});
+$("#imgs").onclick=()=>{if(confirm("Загрузить свои фото?\nОК — выбрать файлы (они распределятся по слайдам).\nОтмена — ИИ нарисует картинки для всех слайдов."))$("#files").click();else $("#aiAll").onclick({currentTarget:$("#imgs")})};
+$("#files").onchange=async e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith("image/"));e.target.value="";if(!fs.length)return;try{const ds=[];for(const f of fs)ds.push(await shrink(f));W.slides.forEach((s,i)=>{s.img=ds[i%ds.length];s.svg=""});save();drawP()}catch(x){alert("Не удалось прочитать фото.")}};
+const fname=()=>(W.title||'list').replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,40);
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const bgPng=async s=>{const c=document.createElement('canvas');c.width=800;c.height=450;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,800,450),t=sty();t.g.forEach((k,i)=>g.addColorStop(i/(t.g.length-1),k));x.fillStyle=s.bg||g;x.fillRect(0,0,800,450);try{x.drawImage(await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(decoStr(t,W.style," width='800' height='450'"))),0,0,800,450)}catch(e){}return c.toDataURL('image/jpeg',.9).replace(/^data:/,'')};
+async function slidePng(s,Wd,Hd){const t=sty(),F=FONTS[W.font],u=Wd/1000,c=document.createElement('canvas');c.width=Wd;c.height=Hd;const x=c.getContext('2d');
+try{await document.fonts.load('800 20px '+F);await document.fonts.load('400 20px '+F)}catch(e){}
+const g=x.createLinearGradient(0,0,Wd,Hd);t.g.forEach((k,i)=>g.addColorStop(i/(t.g.length-1),k));x.fillStyle=s.bg||g;x.fillRect(0,0,Wd,Hd);
+try{x.drawImage(await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(decoStr(t,W.style,` width='${Wd}' height='${Hd}'`))),0,0,Wd,Hd)}catch(e){}
+let img=null;const src=imgSrc(s);if(src){try{img=await loadImg(src)}catch(e){}}
+const M=64*u,tw=img?Wd*.5-M:Wd-2*M;
+const wrap=(p,w2=tw)=>{const o=[];let l='';p.split(' ').forEach(w=>{const a=l?l+' '+w:w;if(x.measureText(a).width>w2&&l){o.push(l);l=w}else l=a});o.push(l);return o};
+let ts=50*u,bs=s.fs*1.6*u,T,P,h;
+for(let i=0;i<16;i++){x.font=`800 ${ts}px ${F}`;T=wrap(s.title);x.font=`400 ${bs}px ${F}`;P=s.bullets.split('\n').filter(Boolean).map(p=>wrap(p,tw-40*u));h=T.length*ts*1.2+ts*.6+P.reduce((a,l)=>a+l.length*bs*1.4+bs*.5,0);if(h<Hd-1.6*M)break;ts*=.95;bs*=.92}
+let y=(Hd-h)/2;x.textBaseline='top';x.fillStyle=t.ac;x.fillRect(M,y,60*u,6*u);y+=ts*.35;
+x.font=`800 ${ts}px ${F}`;T.forEach(l=>{x.fillText(l,M,y);y+=ts*1.2});y+=ts*.25;
+x.font=`400 ${bs}px ${F}`;P.forEach(p=>{x.fillStyle=t.ac;x.beginPath();x.arc(M+bs*.2,y+bs*.55,bs*.14,0,7);x.fill();x.fillStyle=t.fg;p.forEach(l=>{x.fillText(l,M+bs*.7,y);y+=bs*1.4});y+=bs*.5});
+if(img){const bx=Wd*.58,by=Hd*.16,bw=Wd*.36,bh=Hd*.68,nw=img.naturalWidth||400,nh=img.naturalHeight||300,k=Math.max(bw/nw,bh/nh);x.save();x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,24*u):x.rect(bx,by,bw,bh);x.clip();x.drawImage(img,bx+(bw-nw*k)/2,by+(bh-nh*k)/2,nw*k,nh*k);x.restore()}
+return c.toDataURL('image/jpeg',.88)}
+$('#bPdf').onclick=async e=>{const b=e.currentTarget;busy(b,true);try{if(!window.jspdf)throw new Error('библиотека PDF не загрузилась');const d=new window.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1280,720],hotfixes:['px_scaling']});for(let i=0;i<W.slides.length;i++){b.textContent='… '+(i+1)+'/'+W.slides.length;if(i)d.addPage([1280,720],'landscape');d.addImage(await slidePng(W.slides[i],1600,900),'JPEG',0,0,1280,720)}await out(fname()+'.pdf',d.output('blob'))}catch(x){alert('PDF не удался: '+(x.message||x.code||'ошибка'))}busy(b,false)};
+quota();
+
+if(BACKEND){window.addEventListener("error",e=>{const m=document.getElementById("aMsg");if(m){m.textContent="Ошибка: "+(e.message||"неизвестная");document.getElementById("auth").classList.remove("hide")}});try{boot()}catch(e){document.getElementById("aMsg").textContent="Ошибка запуска: "+(e&&e.message||e)}}
+</script></body></html>
